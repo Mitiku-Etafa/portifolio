@@ -5,15 +5,12 @@
 
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform, useSpring } from 'motion/react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { Sphere, MeshDistortMaterial, Float, Stars, OrbitControls } from '@react-three/drei';
 import { 
   Github, 
   Linkedin, 
   Mail, 
+  Home,
   ExternalLink, 
-  Facebook,
-  Instagram,
   Code2, 
   Cpu, 
   Globe, 
@@ -23,14 +20,14 @@ import {
   Menu, 
   X,
   Send,
-  Zap,
   Layers,
-  Terminal,
   Briefcase,
   GraduationCap,
   Calendar,
   Award,
-  Plus
+  Plus,
+  Sun,
+  Moon
 } from 'lucide-react';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
@@ -61,10 +58,10 @@ const Navbar = () => {
 
   return (
     <nav className={cn(
-      "fixed top-0 left-0 w-full z-50 transition-all duration-300 px-6 py-4",
+      "fixed top-0 left-0 w-full z-50 transition-all duration-300 px-8 md:px-16 xl:px-24 py-4",
       isScrolled ? "bg-dark-bg/80 backdrop-blur-md border-b border-white/5 py-3" : "bg-transparent"
     )}>
-      <div className="max-w-screen-2xl mx-auto flex items-center justify-between">
+      <div className="max-w-6xl mx-auto flex items-center justify-between">
         <motion.a 
           href="#"
           initial={{ opacity: 0, x: -20 }}
@@ -99,9 +96,11 @@ const Navbar = () => {
         </div>
 
         {/* Mobile Toggle */}
-        <button className="md:hidden text-white" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
-          {isMobileMenuOpen ? <X /> : <Menu />}
-        </button>
+        <div className="md:hidden">
+          <button className="text-white" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
+            {isMobileMenuOpen ? <X /> : <Menu />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Menu */}
@@ -148,7 +147,7 @@ const Hero = ({ profileImg, onImageClick, fileInputRef, onFileChange, isAdmin }:
    onFileChange: (e: React.ChangeEvent<HTMLInputElement>) => void,
    isAdmin: boolean
  }) => {
-  const words = ["Full-Stack", "Creative", "Modern", "Futuristic"];
+  const words = ["Full-Stack", "UI/UX", "React", "Scalable"];
   const [wordIdx, setWordIdx] = useState(0);
 
   useEffect(() => {
@@ -160,20 +159,12 @@ const Hero = ({ profileImg, onImageClick, fileInputRef, onFileChange, isAdmin }:
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-32 lg:pt-32">
-      <HeroScene />
-      
-      {/* Decorative Circles from Design */}
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[120px] -z-10" />
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-purple-600/10 rounded-full blur-[100px] -z-10" />
-      <div className="absolute -left-12 top-1/2 -translate-y-1/2 w-64 h-64 border border-blue-500/20 rounded-full opacity-30 pointer-events-none" />
-      <div className="absolute -left-8 top-1/2 -translate-y-1/2 w-96 h-96 border border-purple-500/20 rounded-full opacity-20 pointer-events-none" />
-
-      <div className="relative z-10 text-center lg:text-left px-6 max-w-screen-2xl mx-auto w-full grid lg:grid-cols-12 gap-8 items-center">
+      <div className="relative z-10 text-center lg:text-left px-8 md:px-16 xl:px-24 max-w-6xl mx-auto w-full grid lg:grid-cols-12 gap-8 items-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="lg:col-span-7"
+          className="lg:col-span-12 flex flex-col lg:flex-row items-center lg:items-start gap-8 lg:gap-12"
         >
           {/* Hero Profile Image */}
           <motion.div 
@@ -181,7 +172,7 @@ const Hero = ({ profileImg, onImageClick, fileInputRef, onFileChange, isAdmin }:
             animate={{ opacity: 1, scale: 1, rotate: 0 }}
             transition={{ duration: 1, ease: "easeOut" }}
             className={cn(
-              "relative w-48 h-48 mb-8 group mx-auto lg:mx-0",
+              "relative w-40 h-40 md:w-48 md:h-48 shrink-0 group",
               isAdmin && "cursor-pointer"
             )}
             onClick={isAdmin ? onImageClick : undefined}
@@ -226,6 +217,7 @@ const Hero = ({ profileImg, onImageClick, fileInputRef, onFileChange, isAdmin }:
             )}
           </motion.div>
 
+          <div className="w-full">
           <h2 className="section-tag">// Hello, my name is</h2>
           <motion.h1 
             animate={{ 
@@ -237,18 +229,18 @@ const Hero = ({ profileImg, onImageClick, fileInputRef, onFileChange, isAdmin }:
               repeat: Infinity, 
               ease: "easeInOut" 
             }}
-            className="text-6xl md:text-8xl font-black mb-4 tracking-tight leading-none uppercase perspective-1000"
+            className="text-5xl md:text-7xl font-black mb-3 tracking-tight leading-none uppercase perspective-1000"
           >
             Mitiku <span className="text-gradient">Etafa</span>
           </motion.h1>
-          <h3 className="text-2xl md:text-4xl font-light text-gray-400 mb-8">
-            Full Stack <span className="text-brand-accent italic">{words[wordIdx]}</span> Engineer
+          <h3 className="text-xl md:text-3xl font-light text-gray-400 mb-6">
+            <span className="text-brand-accent italic">{words[wordIdx]}</span> Developer
           </h3>
-          <p className="text-gray-400 text-lg md:text-xl max-w-2xl mb-10 leading-relaxed font-light">
-            Architecting scalable digital experiences from Ethiopia. Open to high-performance remote collaborations and physical opportunities worldwide.
+          <p className="text-base md:text-lg text-gray-400 max-w-2xl mb-8 leading-relaxed font-light">
+            Building responsive web and mobile applications from frontend to backend, with a focus on scalable, user-friendly solutions.
           </p>
           
-          <div className="flex flex-col sm:flex-row items-center gap-4">
+          <div className="flex flex-col sm:flex-row items-center lg:items-start gap-4">
             <button 
               className="btn-primary w-full sm:w-auto flex items-center justify-center gap-2"
               onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
@@ -259,61 +251,17 @@ const Hero = ({ profileImg, onImageClick, fileInputRef, onFileChange, isAdmin }:
               className="btn-secondary w-full sm:w-auto"
               onClick={() => {
                 const link = document.createElement('a');
-                link.href = '/Mitiku_Etafa_CV.pdf';
-                link.download = 'Mitiku_Etafa_CV.pdf';
+                link.href = '/MITIKU-ETAFA-ResumeS.pdf';
+                link.download = 'MITIKU-ETAFA-ResumeS.pdf';
                 link.click();
               }}
             >
               DOWNLOAD CV
             </button>
           </div>
-        </motion.div>
-
-        <motion.div 
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1, delay: 0.2 }}
-          className="lg:col-span-5 hidden lg:grid grid-rows-3 gap-6"
-        >
-          <div className="glass p-8 rounded-2xl flex flex-col justify-between shadow-2xl relative group overflow-hidden">
-            <div className="flex justify-between items-start">
-              <h4 className="text-sm font-bold uppercase tracking-tighter text-blue-400">Expertise</h4>
-              <div className="flex gap-1">
-                <div className="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></div>
-                <div className="w-2 h-2 rounded-full bg-blue-500 opacity-50"></div>
-                <div className="w-2 h-2 rounded-full bg-blue-500 opacity-20"></div>
-              </div>
-            </div>
-            <div className="flex flex-wrap gap-2 mt-4">
-              {["React", "Node", "PostgreSQL", "AWS", "Three.js", "Docker"].map(s => (
-                <span key={s} className="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-[10px] uppercase font-bold tracking-widest">{s}</span>
-              ))}
-            </div>
-          </div>
-
-          <div className="glass p-8 rounded-2xl flex flex-col justify-center items-center shadow-2xl relative overflow-hidden text-center">
-            <div className="absolute inset-0 bg-gradient-to-tr from-blue-500/5 to-transparent"></div>
-            <div className="text-4xl font-black text-white mb-1">12+</div>
-            <div className="text-xs text-gray-500 uppercase tracking-widest">Global Reach</div>
-            <div className="mt-4 text-[10px] font-mono text-blue-300">Ethiopia ➔ Remote ➔ Worldwide</div>
-          </div>
-
-          <div className="bg-gradient-to-br from-blue-600/10 to-purple-600/10 border border-blue-500/20 backdrop-blur-xl p-8 rounded-2xl shadow-2xl flex flex-col justify-center">
-            <h4 className="text-xs font-bold uppercase tracking-widest mb-4 opacity-70">Status</h4>
-            <div className="flex items-center gap-4 mb-2">
-              <div className="w-8 h-8 bg-blue-500/10 rounded-full flex items-center justify-center">
-                <Terminal className="w-4 h-4 text-blue-400" />
-              </div>
-              <span className="text-sm font-light">Available for hire</span>
-            </div>
-            <div className="flex items-center gap-4">
-              <div className="w-8 h-8 bg-purple-500/10 rounded-full flex items-center justify-center">
-                <Zap className="w-4 h-4 text-purple-400" />
-              </div>
-              <span className="text-sm font-light">Lead Architect @ Astra</span>
-            </div>
           </div>
         </motion.div>
+
       </div>
 
       <motion.div 
@@ -328,7 +276,7 @@ const Hero = ({ profileImg, onImageClick, fileInputRef, onFileChange, isAdmin }:
   );
 };
 
-const SectionHeader = ({ title, subtitle, className, count }: { title: string, subtitle?: string, className?: string, count?: string }) => (
+const SectionHeader = ({ title, subtitle, className, headingClassName, count }: { title: string, subtitle?: string, className?: string, headingClassName?: string, count?: string }) => (
   <div className={cn("mb-20", className)}>
     <div className="flex items-center gap-4 mb-4">
       {count && <span className="font-mono text-xs text-brand-primary opacity-40">{count}</span>}
@@ -346,7 +294,7 @@ const SectionHeader = ({ title, subtitle, className, count }: { title: string, s
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: 0.1 }}
-      className="text-4xl md:text-6xl font-black uppercase tracking-tight leading-[0.9]"
+      className={cn("text-3xl md:text-5xl font-black uppercase tracking-tight leading-[0.95]", headingClassName)}
     >
       {subtitle}
     </motion.h2>
@@ -355,13 +303,13 @@ const SectionHeader = ({ title, subtitle, className, count }: { title: string, s
 
 const About = ({ profileImg }: { profileImg: string }) => {
   return (
-    <section id="about" className="py-24 px-6 relative overflow-hidden">
-      <div className="max-w-screen-2xl mx-auto grid lg:grid-cols-2 gap-8 items-center">
+    <section id="about" className="py-20 px-8 md:px-16 xl:px-24 relative overflow-hidden">
+      <div className="max-w-6xl mx-auto grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] gap-10 items-center">
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          className="relative group"
+          className="relative group max-w-sm mx-auto w-full"
         >
           <div className="absolute -inset-4 bg-gradient-to-r from-brand-primary to-brand-secondary rounded-2xl blur-2xl opacity-20 group-hover:opacity-30 transition-all" />
           <div className="aspect-square rounded-2xl overflow-hidden glass relative">
@@ -372,20 +320,20 @@ const About = ({ profileImg }: { profileImg: string }) => {
               referrerPolicy="no-referrer"
             />
           </div>
-          <div className="absolute -bottom-6 -right-6 glass p-6 rounded-2xl hidden md:block">
-            <div className="text-3xl font-bold text-brand-primary">05+</div>
-            <div className="text-sm text-gray-400">Years Industry Experience</div>
+          <div className="absolute -bottom-4 -right-4 glass p-4 rounded-2xl hidden md:block">
+            <div className="text-2xl font-bold text-brand-primary">2023</div>
+            <div className="text-xs text-gray-400">Software Engineering Program</div>
           </div>
         </motion.div>
 
         <div>
           <SectionHeader title="Discovery" subtitle="Behind the code" count="01" />
-          <p className="text-gray-400 text-lg leading-relaxed mb-8">
-            Hello! I'm a full-stack architect obsessed with building modular, scalable, and pixel-perfect applications. With a foundation in computer science and a passion for design, I've spent the last 5 years pushing the boundaries of what's possible on the web.
+          <p className="text-gray-400 text-base leading-relaxed mb-6">
+            I'm a Software Engineer and Full-Stack Developer experienced in building responsive applications from frontend to backend. I work with React, Next.js, Node.js, Express.js, MongoDB, and MySQL to create scalable, user-friendly, high-performance solutions.
           </p>
-          <div className="grid grid-cols-2 gap-6 mb-10">
+          <div className="grid grid-cols-2 gap-4 mb-8">
             {[
-              { icon: Globe, label: "Addis Ababa, Ethiopia", title: "Location" },
+              { icon: Globe, label: "Dire Dawa, Ethiopia", title: "Location" },
             ].map((item) => (
               <div key={item.label} className="flex items-start gap-4 p-4 glass rounded-xl">
                 <item.icon className="w-6 h-6 text-brand-primary mt-1" />
@@ -396,17 +344,6 @@ const About = ({ profileImg }: { profileImg: string }) => {
               </div>
             ))}
           </div>
-          <button 
-            className="btn-secondary flex items-center gap-2 group"
-            onClick={() => {
-              const link = document.createElement('a');
-              link.href = '/Mitiku_Etafa_CV.pdf';
-              link.download = 'Mitiku_Etafa_CV.pdf';
-              link.click();
-            }}
-          >
-            Download Resume <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </button>
         </div>
       </div>
     </section>
@@ -416,49 +353,41 @@ const About = ({ profileImg }: { profileImg: string }) => {
 const Experience = () => {
    const experiences = [
      {
-       company: "Global Remote",
-       role: "Full-Stack Software Engineer",
-       period: "2023 - Present",
-       description: "Collaborating with diverse international teams to build scalable web architectures. Delivering high-performance solutions for multiple remote clients across various industries.",
+       company: "Afronex Tech Hub",
+       role: "Full-Stack Developer",
+       period: "Jun 2026 - Present",
+       description: "Developing and maintaining web and mobile applications with React, Node.js, Next.js, TypeScript, and MongoDB. Building frontend components and backend APIs while testing, debugging, and improving features with the development team.",
        icon: Globe,
        color: "from-blue-500 to-cyan-500"
      },
      {
-       company: "Afronex",
-       role: "Software Developer Intern",
-       period: "2022 - 2023",
-       description: "Contributed to core software modules and system optimization. Gained deep hands-on experience in full-cycle software development within a leading tech environment.",
+       company: "Self-Employed",
+       role: "Freelance Full-Stack Developer & UI/UX Designer",
+       period: "Jun 2025 - 2026",
+       description: "Delivered custom web and mobile applications end to end for local and international clients. Built responsive interfaces and REST APIs with React, Next.js, TypeScript, and Node.js, while producing UI/UX designs, wireframes, and prototypes in Figma.",
        icon: Briefcase,
        color: "from-purple-500 to-pink-500"
      },
      {
-       company: "Ethiopia Hackathons",
-       role: "Competitive Programmer",
-       period: "2020 - 2022",
-       description: "Participated in numerous national hackathons, solving complex algorithmic challenges and building rapid prototypes. Honed problem-solving skills under intense pressure.",
-       icon: Award,
-       color: "from-orange-500 to-red-500"
-     },
-     {
-       company: "Tech University",
-       role: "B.Sc. in Computer Science",
-       period: "2018 - 2022",
-       description: "Focused on Software Engineering and Computational Theory. Developed a strong foundation in modern programming paradigms and systems design.",
+       company: "Dire Dawa University",
+       role: "B.Sc. in Software Engineering",
+       period: "2023 - 2027",
+       description: "Studying Software Engineering with a focus on full-stack development, database systems, software design, and modern application development.",
        icon: GraduationCap,
        color: "from-green-500 to-emerald-500"
      }
    ];
 
   return (
-    <section id="experience" className="py-24 px-6 relative">
-      <div className="max-w-screen-2xl mx-auto">
-        <SectionHeader title="Chronicles" subtitle="Professional Odyssey" count="02" className="text-center md:text-left" />
+    <section id="experience" className="py-16 px-8 md:px-16 xl:px-24 relative">
+      <div className="max-w-6xl mx-auto">
+        <SectionHeader title="Chronicles" subtitle="Professional Odyssey" count="02" className="text-center md:text-left mb-10" headingClassName="text-2xl md:text-4xl" />
         
-        <div className="relative mt-20">
+        <div className="relative mt-10">
           {/* Timeline Line */}
           <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-brand-primary via-brand-secondary to-transparent hidden md:block" />
           
-          <div className="space-y-12">
+          <div className="space-y-4">
             {experiences.map((exp, idx) => (
               <motion.div
                 key={exp.company}
@@ -475,19 +404,19 @@ const Experience = () => {
                 <div className="w-full md:w-[45%]">
                   <motion.div 
                     whileHover={{ scale: 1.02, rotateY: idx % 2 === 0 ? 5 : -5 }}
-                    className="glass p-8 rounded-2xl relative group overflow-hidden border border-white/5 hover:border-brand-primary/30 transition-all duration-500"
+                    className="glass p-5 rounded-2xl relative group overflow-hidden border border-white/5 hover:border-brand-primary/30 transition-all duration-500"
                   >
                     <div className={cn("absolute top-0 left-0 w-1 h-full bg-gradient-to-b", exp.color)} />
-                    <div className="flex items-center gap-4 mb-4">
-                      <div className={cn("w-12 h-12 rounded-xl glass flex items-center justify-center bg-gradient-to-br opacity-80 group-hover:opacity-100 transition-opacity", exp.color)}>
-                        <exp.icon className="w-6 h-6 text-white" />
+                    <div className="flex items-center gap-4 mb-3">
+                      <div className={cn("w-10 h-10 rounded-xl glass flex items-center justify-center bg-gradient-to-br opacity-80 group-hover:opacity-100 transition-opacity", exp.color)}>
+                        <exp.icon className="w-5 h-5 text-white" />
                       </div>
                       <div>
-                        <h4 className="text-xl font-bold uppercase tracking-tight">{exp.role}</h4>
-                        <div className="text-sm text-brand-primary font-mono">{exp.company}</div>
+                        <h4 className="text-base font-bold uppercase tracking-tight">{exp.role}</h4>
+                        <div className="text-xs text-brand-primary font-mono">{exp.company}</div>
                       </div>
                     </div>
-                    <p className="text-gray-400 font-light leading-relaxed mb-6">
+                    <p className="text-[13px] text-gray-400 font-light leading-relaxed mb-3">
                       {exp.description}
                     </p>
                     <div className="flex items-center gap-2 text-[10px] font-mono text-gray-500 uppercase tracking-widest">
@@ -525,26 +454,26 @@ const Skills = () => {
     {
       name: "Frontend",
       icon: Layout,
-      skills: ["React & Next.js", "TypeScript", "Tailwind CSS", "Three.js", "Framer Motion", "WebGL"]
+      skills: ["React.js", "Next.js", "JavaScript", "TypeScript", "HTML5", "CSS3", "Tailwind CSS", "Bootstrap", "Vite"]
     },
     {
       name: "Backend",
       icon: Server,
-      skills: ["Node.js & Express", "PostgreSQL", "Prisma ORM", "Firebase", "REST & GraphQL", "Docker"]
+      skills: ["Node.js", "Express.js", "Python", "PHP", "Java", "REST APIs", "JWT & OAuth", "Prisma ORM"]
     },
     {
-      name: "Architecture",
+      name: "Data & Tools",
       icon: Cpu,
-      skills: ["Microservices", "System Design", "Cloud Edge", "Performance Optimization", "CI/CD", "Security"]
+      skills: ["PostgreSQL", "MongoDB", "MySQL", "SQL", "Git", "GitHub", "Postman", "VS Code", "npm", "Vercel", "Render"]
     }
   ];
 
   return (
-    <section id="skills" className="py-24 px-6 bg-white/[0.02]">
-      <div className="max-w-screen-2xl mx-auto">
+    <section id="skills" className="py-20 px-8 md:px-16 xl:px-24 bg-white/[0.02]">
+      <div className="max-w-6xl mx-auto">
         <SectionHeader title="Technical Stack" subtitle="The weapons of choice" className="text-center" count="03" />
         
-        <div className="grid md:grid-cols-3 gap-8 mt-16">
+        <div className="grid md:grid-cols-3 gap-6 mt-12">
           {categories.map((cat, idx) => (
             <motion.div
               key={cat.name}
@@ -552,16 +481,16 @@ const Skills = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: idx * 0.1 }}
-              className="glass p-10 rounded-sm group relative overflow-hidden flex flex-col items-center text-center"
+              className="glass p-8 rounded-sm group relative overflow-hidden flex flex-col items-center text-center"
             >
               <div className="absolute top-0 right-0 w-32 h-32 bg-brand-primary/5 blur-3xl -mr-16 -mt-16 group-hover:bg-brand-primary/10 transition-all" />
-              <div className="w-16 h-16 rounded-sm bg-white/5 border border-white/10 flex items-center justify-center mb-8 group-hover:border-brand-primary/50 transition-colors">
-                <cat.icon className="w-8 h-8 text-brand-primary" />
+              <div className="w-14 h-14 rounded-sm bg-white/5 border border-white/10 flex items-center justify-center mb-6 group-hover:border-brand-primary/50 transition-colors">
+                <cat.icon className="w-7 h-7 text-brand-primary" />
               </div>
-              <h3 className="text-xl font-black mb-6 uppercase tracking-widest">{cat.name}</h3>
+              <h3 className="text-lg font-black mb-5 uppercase tracking-widest">{cat.name}</h3>
               <div className="flex flex-wrap gap-2 justify-center">
                 {cat.skills.map((skill) => (
-                  <span key={skill} className="bg-white/5 border border-white/10 px-4 py-2 rounded-sm text-[10px] uppercase font-bold tracking-[0.1em] text-gray-400 hover:text-white hover:bg-brand-primary/10 transition-all cursor-default">
+                  <span key={skill} className="bg-white/5 border border-white/10 px-3 py-1.5 rounded-sm text-[9px] uppercase font-bold tracking-[0.1em] text-gray-400 hover:text-white hover:bg-brand-primary/10 transition-all cursor-default">
                     {skill}
                   </span>
                 ))}
@@ -579,57 +508,29 @@ const Projects = () => {
 
   const projects = [
     {
-      title: "Nebula E-commerce",
-      desc: "A futuristic shopping experience with 3D product previews and real-time inventory management.",
-      tags: ["React", "Three.js", "PostgreSQL"],
-      image: "https://c7.alamy.com/comp/D52WR2/petrol-pump-attendant-filling-car-with-fuel-at-a-filling-station-in-D52WR2.jpg",
-      link: "https://fuel-tracker-6tun.vercel.app/"
+      title: "High-School-Portal",
+      desc: "A centralized web platform for managing student grades, attendance, and academic information, replacing manual school record management with role-based access for students, teachers, and parents.",
+      tags: ["React.js", "Node.js", "Express.js", "MySQL", "REST APIs"],
+      image: "/schoolpartal.png",
+      link: "https://github.com/mitihans-1/High-school-portal"
     },
     {
-      title: "Omni Dashboard",
-      desc: "Enterprise-grade analytics platform featuring complex data streaming and AI-driven insights.",
-      tags: ["Next.js", "TypeScript", "D3.js"],
-      image: "https://media.istockphoto.com/id/1419580307/photo/students-walking-on-the-university-campus.jpg?s=612x612&w=0&k=20&c=DPTfhcehBeiINfFiEIaldBhjqn4Isf8p1d_twUJRVkk=",
-      link: "https://university-grade-portal.vercel.app/"
-    },
-    {
-      title: "Astro Portal",
-      desc: "A collaborative 3D space for remote teams to brainstorm and visualize ideas in real-time.",
-      tags: ["WebSockets", "Node.js", "Framer"],
-      image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9Jkk3pm7UgHZS8OtqqQORlvz0BrsAUmq0ziK8W-EI7r0Kxo8hvW3jLBprAvRG",
-      link: "https://market-link-online-marketing-uqj9.vercel.app/"
-    },
-    {
-      title: "Cyber Shield",
-      desc: "Advanced security monitoring system with real-time threat detection and automated response.",
-      tags: ["Go", "React", "Redis"],
-      image: "https://images.stockcake.com/public/d/0/2/d02996d6-f368-45e0-8451-f76a5996f081_large/monitoring-cyber-security-stockcake.jpg",
-      link: "#"
-    },
-    {
-      title: "Pulse Health",
-      desc: "Healthcare management platform connecting patients with providers through encrypted video calls.",
-      tags: ["Next.js", "WebRTC", "Supabase"],
-      image: "https://images.stockcake.com/public/4/4/6/4467f9a2-5881-49f3-80e5-2965421c6183_large/digital-heartbeat-monitor-stockcake.jpg",
-      link: "#"
-    },
-    {
-      title: "Eco Track",
-      desc: "Sustainability tracking tool for businesses to monitor and reduce their carbon footprint.",
-      tags: ["Vue.js", "Django", "Chart.js"],
-      image: "https://images.stockcake.com/public/e/f/1/ef1496a3-6705-4c01-9494-845115286595_large/eco-friendly-concept-stockcake.jpg",
-      link: "#"
+      title: "Organization Member Management System",
+      desc: "A multi-tenant platform for managing organizations, members, events, digital records, role-based authentication, and QR ID verification.",
+      tags: ["React", "Node.js", "Express.js", "Prisma", "MongoDB"],
+      image: "/ommsimage.jpg",
+      link: "https://github.com/mitihans-1/organization-member-management"
     }
   ];
 
   const visibleProjects = showAll ? projects : projects.slice(0, 3);
 
   return (
-    <section id="projects" className="py-24 px-6">
-      <div className="max-w-screen-2xl mx-auto">
+    <section id="projects" className="py-20 px-8 md:px-16 xl:px-24">
+      <div className="max-w-6xl mx-auto">
         <SectionHeader title="Portfolio" subtitle="Latest Creations" count="04" />
         
-        <div className="grid md:grid-cols-3 gap-8 mt-12">
+        <div className="grid md:grid-cols-3 gap-6 mt-10">
           {visibleProjects.map((project, idx) => (
             <ProjectCard key={project.title} project={project} idx={idx} />
           ))}
@@ -656,8 +557,8 @@ const Projects = () => {
 
 const Contact = () => {
   return (
-    <section id="contact" className="py-24 px-6">
-      <div className="max-w-screen-2xl mx-auto glass rounded-[3rem] p-8 md:p-16 relative overflow-hidden">
+    <section id="contact" className="py-20 px-8 md:px-16 xl:px-24">
+      <div className="max-w-6xl mx-auto glass rounded-[2rem] p-6 md:p-10 relative overflow-hidden">
         {/* Background glow decoration */}
         <div className="absolute -top-32 -left-32 w-96 h-96 bg-brand-primary/20 blur-[120px] rounded-full pointer-events-none" />
         <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-brand-secondary/10 blur-[120px] rounded-full pointer-events-none" />
@@ -671,10 +572,8 @@ const Contact = () => {
             
             <div className="space-y-6">
               {[
-                { icon: Github, value: "@mitihans-1", label: "GitHub", link: "https://github.com/mitihans-1" },
-                { icon: Linkedin, value: "mitiku-etafa", label: "LinkedIn", link: "https://www.linkedin.com/in/mitiku-etafa-a909803a8/?lipi=urn%3Ali%3Apage%3Ad_flagship3_feed%3Bet384yDGTDuTO%2Fo4w5E2UA%3D%3D" },
-                { icon: Facebook, value: "Mitiku Etafa", label: "Facebook", link: "https://web.facebook.com/mitiku.etafa.865028" },
-                { icon: Instagram, value: "@mitihans22", label: "Instagram", link: "https://www.instagram.com/mitihans22/" },
+                { icon: Mail, value: "mitikumitihans@gmail.com", label: "Email", link: "mailto:mitikumitihans@gmail.com" },
+                { icon: Globe, value: "+251 967 059 553", label: "Phone", link: "tel:+251967059553" },
               ].map((item) => (
                 <a key={item.label} href={item.link} target={item.link.startsWith('http') ? "_blank" : undefined} rel={item.link.startsWith('http') ? "noopener noreferrer" : undefined} className="flex items-center gap-4 group">
                   <div className="w-12 h-12 rounded-xl glass flex items-center justify-center group-hover:bg-brand-primary/20 transition-all">
@@ -690,7 +589,7 @@ const Contact = () => {
           </div>
 
            <form 
-             className="space-y-6 lg:p-12 p-8 glass rounded-sm relative" 
+             className="space-y-5 lg:p-8 p-6 glass rounded-sm relative" 
              action="https://formspree.io/f/xzdovnzv" 
              method="POST"
              target="_blank"
@@ -698,7 +597,7 @@ const Contact = () => {
             <div className="absolute top-0 right-0 p-4 font-mono text-[8px] opacity-20 uppercase tracking-widest hidden md:block">
               Secure Channel Encrypted
             </div>
-            <div className="grid md:grid-cols-2 gap-8">
+            <div className="grid md:grid-cols-2 gap-6">
               <div className="space-y-3">
                 <label className="text-[10px] uppercase tracking-[0.2em] font-black text-gray-500 block">Full Name</label>
                 <input 
@@ -706,7 +605,7 @@ const Contact = () => {
                   name="name"
                   placeholder="Your Name " 
                   required
-                  className="w-full bg-white/[0.02] border border-white/10 rounded-sm px-5 py-4 focus:outline-none focus:border-brand-primary/50 transition-all text-white font-light" 
+                  className="w-full bg-white/[0.02] border border-white/10 rounded-sm px-4 py-3 focus:outline-none focus:border-brand-primary/50 transition-all text-white font-light" 
                 />
               </div>
               <div className="space-y-3">
@@ -716,7 +615,7 @@ const Contact = () => {
                   name="email"
                   placeholder="Your Email " 
                   required
-                  className="w-full bg-white/[0.02] border border-white/10 rounded-sm px-5 py-4 focus:outline-none focus:border-brand-primary/50 transition-all text-white font-light" 
+                  className="w-full bg-white/[0.02] border border-white/10 rounded-sm px-4 py-3 focus:outline-none focus:border-brand-primary/50 transition-all text-white font-light" 
                 />
               </div>
             </div>
@@ -727,7 +626,7 @@ const Contact = () => {
                 name="subject"
                 placeholder="Project Inquiry" 
                 required
-                className="w-full bg-white/[0.02] border border-white/10 rounded-sm px-5 py-4 focus:outline-none focus:border-brand-primary/50 transition-all text-white font-light" 
+                className="w-full bg-white/[0.02] border border-white/10 rounded-sm px-4 py-3 focus:outline-none focus:border-brand-primary/50 transition-all text-white font-light" 
               />
             </div>
             <div className="space-y-3">
@@ -735,12 +634,12 @@ const Contact = () => {
               <textarea 
                 name="message"
                 placeholder="Tell me about your project..." 
-                rows={6} 
+                rows={5} 
                 required
-                className="w-full bg-white/[0.02] border border-white/10 rounded-sm px-5 py-4 focus:outline-none focus:border-brand-primary/50 transition-all text-white font-light resize-none"
+                className="w-full bg-white/[0.02] border border-white/10 rounded-sm px-4 py-3 focus:outline-none focus:border-brand-primary/50 transition-all text-white font-light resize-none"
               ></textarea>
             </div>
-            <button type="submit" className="btn-primary w-full flex items-center justify-center gap-3 py-6">
+            <button type="submit" className="btn-primary w-full flex items-center justify-center gap-3 py-4">
               Establish Connection <Send className="w-4 h-4" />
             </button>
           </form>
@@ -752,8 +651,8 @@ const Contact = () => {
 
 const Footer = () => {
   return (
-    <footer className="py-12 px-6 border-t border-white/5">
-      <div className="max-w-screen-2xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8 text-[10px] text-gray-500 font-mono uppercase tracking-widest">
+    <footer className="py-12 px-8 md:px-16 xl:px-24 border-t border-white/5">
+      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8 text-[10px] text-gray-500 font-mono uppercase tracking-widest">
         <div>© 2026 Mitiku Etafa. All rights reserved.</div>
         <div className="flex items-center gap-6">
           <a href="#about" className="hover:text-brand-primary transition-colors">About</a>
@@ -767,38 +666,47 @@ const Footer = () => {
   );
 };
 
-const CursorGlow = () => {
-  const [position, setPosition] = useState({ x: -100, y: -100 });
-
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      setPosition({ x: e.clientX, y: e.clientY });
-    };
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
-
-  return (
-    <div 
-      className="cursor-glow hidden lg:block"
-      style={{ 
-        left: position.x, 
-        top: position.y 
-      }}
-    />
-  );
-};
+const FloatingDock = ({ theme, toggleTheme }: { theme: 'dark' | 'light', toggleTheme: () => void }) => (
+  <nav className="floating-dock fixed bottom-4 left-1/2 z-[60] flex -translate-x-1/2 items-center gap-1 rounded-full border p-2 backdrop-blur-xl" aria-label="Quick links">
+    <a className="dock-item" href="#top" aria-label="Home" title="Home">
+      <Home className="w-5 h-5" />
+    </a>
+    <span className="dock-divider" aria-hidden="true" />
+    <a className="dock-item" href="https://github.com/Mitiku-Etafa" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+      <Github className="w-5 h-5" />
+    </a>
+    <a className="dock-item" href="https://www.linkedin.com/in/mitiku-etafa-a909803a8/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+      <Linkedin className="w-5 h-5" />
+    </a>
+    <a className="dock-item" href="#contact" aria-label="Go to contact section" title="Contact">
+      <Mail className="w-5 h-5" />
+    </a>
+    <a className="dock-item" href="https://t.me/+251967059553" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram">
+      <Send className="w-5 h-5" />
+    </a>
+    <span className="dock-divider" aria-hidden="true" />
+    <button
+      type="button"
+      className="dock-item"
+      onClick={toggleTheme}
+      aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+      title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+    >
+      {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+    </button>
+  </nav>
+);
 
 const Services = () => {
   const services = [
-    { title: "SaaS Architecture", icon: Server, desc: "Building scalable, distributed systems ready for millions of users." },
-    { title: "High-End UX/UI", icon: Layout, desc: "Crafting immersive, high-conversion interfaces with precision design." },
-    { title: "WebGL & 3D", icon: Cpu, desc: "Bringing the next dimension to the web with real-time 3D experiences." }
+    { title: "Full-Stack Development", icon: Server, desc: "Building responsive web and mobile applications with modern frontend and backend technologies." },
+    { title: "UI/UX Design", icon: Layout, desc: "Creating clear interfaces, wireframes, and interactive prototypes for intuitive digital experiences." },
+    { title: "REST APIs & Databases", icon: Cpu, desc: "Developing secure APIs and managing application data with SQL and NoSQL database systems." }
   ];
 
   return (
-    <section className="py-24 px-6 border-y border-white/5">
-      <div className="max-w-screen-2xl mx-auto flex flex-col md:flex-row gap-8">
+    <section className="py-20 px-8 md:px-16 xl:px-24 border-y border-white/5">
+      <div className="max-w-6xl mx-auto flex flex-col md:flex-row gap-8">
         {services.map((s, idx) => (
           <motion.div 
             key={s.title}
@@ -809,8 +717,8 @@ const Services = () => {
             className="flex-1 group"
           >
             <div className="text-xs font-black text-brand-primary mb-4 opacity-50 font-mono tracking-widest">0{idx + 1}</div>
-            <h4 className="text-2xl font-black uppercase mb-4 group-hover:translate-x-2 transition-transform">{s.title}</h4>
-            <p className="text-gray-500 font-light leading-relaxed">{s.desc}</p>
+            <h4 className="text-xl font-black uppercase mb-3 group-hover:translate-x-2 transition-transform">{s.title}</h4>
+            <p className="text-sm text-gray-500 font-light leading-relaxed">{s.desc}</p>
           </motion.div>
         ))}
       </div>
@@ -829,11 +737,23 @@ export default function App() {
   const [profileImg, setProfileImg] = useState("https://images.stockcake.com/public/0/5/9/059abcd3-426e-4d69-9cdf-c0d353c63189_large/coder-at-work-stockcake.jpg");
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     setIsAdmin(params.get('admin') === 'true');
+    const savedTheme = localStorage.getItem('portfolio-theme');
+    setTheme(savedTheme === 'light' ? 'light' : 'dark');
   }, []);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('light-theme', theme === 'light');
+    localStorage.setItem('portfolio-theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((current) => current === 'dark' ? 'light' : 'dark');
+  };
 
   const handleImageClick = () => {
     fileInputRef.current?.click();
@@ -848,17 +768,15 @@ export default function App() {
   };
 
   return (
-    <div className="relative bg-dark-bg min-h-screen selection:bg-brand-primary selection:text-white">
+    <div id="top" className={cn("portfolio-shell relative min-h-screen selection:bg-brand-primary selection:text-white", theme === 'light' ? "theme-light" : "theme-dark")}>
       {/* Texture & Overlays */}
       <div className="noise" />
-      <div className="fixed inset-0 grid-pattern opacity-40 pointer-events-none" />
       
       <motion.div 
         className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-brand-primary to-brand-secondary origin-left z-[70]"
         style={{ scaleX }}
       />
       
-      <CursorGlow />
       <Navbar />
       
       <main className="relative z-10">
@@ -884,44 +802,7 @@ export default function App() {
       </main>
       
       <Footer />
-    </div>
-  );
-}
-
-// --- Enhanced Components ---
-
-function HeroScene() {
-  return (
-    <div className="absolute inset-0 z-0 overflow-hidden">
-      <Canvas camera={{ position: [0, 0, 8], fov: 40 }}>
-        <ambientLight intensity={0.2} />
-        <spotLight position={[10, 10, 10]} angle={0.15} penumbra={1} intensity={1} />
-        <pointLight position={[-10, -10, -10]} color="#a855f7" intensity={0.5} />
-        
-        <Float speed={1.5} rotationIntensity={0.5} floatIntensity={0.5}>
-          <Sphere args={[1.5, 64, 64]} position={[0, 0, 0]}>
-            <MeshDistortMaterial
-              color="#3b82f6"
-              attach="material"
-              distort={0.45}
-              speed={2.5}
-              roughness={0.1}
-              metalness={0.9}
-            />
-          </Sphere>
-        </Float>
-
-        {/* Floating geometric detail */}
-        <Float speed={3} rotationIntensity={2} floatIntensity={1}>
-          <mesh position={[4, 2, -5]} rotation={[0.5, 0.5, 0]}>
-            <octahedronGeometry args={[0.5, 0]} />
-            <meshStandardMaterial color="#a855f7" wireframe />
-          </mesh>
-        </Float>
-
-        <Stars radius={100} depth={50} count={3000} factor={4} saturation={0.5} fade speed={0.5} />
-        <OrbitControls enableZoom={false} autoRotate autoRotateSpeed={0.2} />
-      </Canvas>
+      <FloatingDock theme={theme} toggleTheme={toggleTheme} />
     </div>
   );
 }
@@ -956,7 +837,7 @@ const ProjectCard = ({ project, idx }: { project: any, idx: number }) => {
       className="glass rounded-sm overflow-hidden group cursor-pointer relative"
       onClick={() => project.link !== "#" && window.open(project.link, "_blank")}
     >
-      <div className="aspect-[16/10] relative overflow-hidden">
+      <div className="aspect-[16/9] relative overflow-hidden">
         <img 
           src={project.image} 
           alt={project.title} 
@@ -969,14 +850,14 @@ const ProjectCard = ({ project, idx }: { project: any, idx: number }) => {
           </div>
         </div>
       </div>
-      <div className="p-8 border-t border-white/5 bg-gradient-to-b from-transparent to-white/[0.02]">
-        <div className="flex gap-3 mb-5">
+      <div className="p-6 border-t border-white/5 bg-gradient-to-b from-transparent to-white/[0.02]">
+        <div className="flex flex-wrap gap-2 mb-4">
           {project.tags.map((tag: string) => (
             <span key={tag} className="text-[9px] uppercase tracking-[0.2em] font-black text-brand-primary px-2 py-1 bg-brand-primary/10 rounded-sm">{tag}</span>
           ))}
         </div>
-        <h3 className="text-xl font-bold mb-3 tracking-tight group-hover:text-brand-primary transition-colors uppercase">{project.title}</h3>
-        <p className="text-sm text-gray-500 mb-8 line-clamp-2 leading-relaxed font-light">
+        <h3 className="text-lg font-bold mb-2 tracking-tight group-hover:text-brand-primary transition-colors uppercase">{project.title}</h3>
+        <p className="text-xs text-gray-500 mb-6 line-clamp-2 leading-relaxed font-light">
           {project.desc}
         </p>
         <div className="flex items-center justify-between">
