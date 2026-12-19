@@ -192,7 +192,7 @@ const Hero = ({ profileImg, onImageClick, fileInputRef, onFileChange, isAdmin }:
               <img 
                 src={profileImg} 
                 alt="Mitiku Etafa" 
-                className="w-full h-full object-cover rounded-full grayscale hover:grayscale-0 transition-all duration-500"
+                className="w-full h-full object-cover rounded-full hover:grayscale transition-all duration-500"
                 referrerPolicy="no-referrer"
               />
               {/* Upload overlay on hover */}
@@ -237,7 +237,7 @@ const Hero = ({ profileImg, onImageClick, fileInputRef, onFileChange, isAdmin }:
             <span className="text-brand-accent italic">{words[wordIdx]}</span> Developer
           </h3>
           <p className="text-base md:text-lg text-gray-400 max-w-2xl mb-8 leading-relaxed font-light">
-            Building responsive web and mobile applications from frontend to backend, with a focus on scalable, user-friendly solutions.
+            Full-Stack Developer passionate about building modern web applications, integrating AI, and solving real-world problems.
           </p>
           
           <div className="flex flex-col sm:flex-row items-center lg:items-start gap-4">
@@ -263,15 +263,6 @@ const Hero = ({ profileImg, onImageClick, fileInputRef, onFileChange, isAdmin }:
         </motion.div>
 
       </div>
-
-      <motion.div 
-        animate={{ y: [0, 10, 0] }}
-        transition={{ repeat: Infinity, duration: 2 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 text-gray-500 flex flex-col items-center gap-2"
-      >
-        <span className="text-xs uppercase tracking-widest">Scroll Down</span>
-        <div className="w-[1px] h-12 bg-gradient-to-b from-brand-primary to-transparent" />
-      </motion.div>
     </section>
   );
 };
@@ -312,38 +303,28 @@ const About = ({ profileImg }: { profileImg: string }) => {
           className="relative group max-w-sm mx-auto w-full"
         >
           <div className="absolute -inset-4 bg-gradient-to-r from-brand-primary to-brand-secondary rounded-2xl blur-2xl opacity-20 group-hover:opacity-30 transition-all" />
-          <div className="aspect-square rounded-2xl overflow-hidden glass relative">
+          <div className="aspect-[4/3] rounded-2xl overflow-hidden glass relative">
             <img 
               src={profileImg} 
               alt="Profile" 
-              className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
+              className="w-full h-full object-cover hover:grayscale transition-all duration-700"
               referrerPolicy="no-referrer"
             />
           </div>
-          <div className="absolute -bottom-4 -right-4 glass p-4 rounded-2xl hidden md:block">
-            <div className="text-2xl font-bold text-brand-primary">2023</div>
-            <div className="text-xs text-gray-400">Software Engineering Program</div>
+          <div className="absolute -bottom-4 -right-4 glass p-4 rounded-xl flex items-start gap-3 z-10">
+            <Globe className="w-6 h-6 text-brand-primary mt-1 shrink-0" />
+            <div>
+              <div className="text-xs text-gray-500 uppercase tracking-wider mb-1">Location</div>
+              <div className="font-semibold text-sm whitespace-nowrap">Dire Dawa, Ethiopia</div>
+            </div>
           </div>
         </motion.div>
 
         <div>
-          <SectionHeader title="Discovery" subtitle="Behind the code" count="01" />
+          <SectionHeader title="Discovery" subtitle="About" count="01" />
           <p className="text-gray-400 text-base leading-relaxed mb-6">
             I'm a Software Engineer and Full-Stack Developer experienced in building responsive applications from frontend to backend. I work with React, Next.js, Node.js, Express.js, MongoDB, and MySQL to create scalable, user-friendly, high-performance solutions.
           </p>
-          <div className="grid grid-cols-2 gap-4 mb-8">
-            {[
-              { icon: Globe, label: "Dire Dawa, Ethiopia", title: "Location" },
-            ].map((item) => (
-              <div key={item.label} className="flex items-start gap-4 p-4 glass rounded-xl">
-                <item.icon className="w-6 h-6 text-brand-primary mt-1" />
-                <div>
-                  <div className="text-xs text-gray-500 uppercase tracking-wider mb-1">{item.title}</div>
-                  <div className="font-semibold text-sm">{item.label}</div>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </section>
@@ -381,7 +362,7 @@ const Experience = () => {
   return (
     <section id="experience" className="py-16 px-8 md:px-16 xl:px-24 relative">
       <div className="max-w-6xl mx-auto">
-        <SectionHeader title="Chronicles" subtitle="Professional Odyssey" count="02" className="text-center md:text-left mb-10" headingClassName="text-2xl md:text-4xl" />
+        <SectionHeader title="Chronicles" subtitle="Experience" count="02" className="text-center md:text-left mb-10" headingClassName="text-2xl md:text-4xl" />
         
         <div className="relative mt-10">
           {/* Timeline Line */}
@@ -416,7 +397,7 @@ const Experience = () => {
                         <div className="text-xs text-brand-primary font-mono">{exp.company}</div>
                       </div>
                     </div>
-                    <p className="text-[13px] text-gray-400 font-light leading-relaxed mb-3">
+                    <p className="text-[13px] text-gray-500 font-light leading-relaxed mb-3">
                       {exp.description}
                     </p>
                     <div className="flex items-center gap-2 text-[10px] font-mono text-gray-500 uppercase tracking-widest">
@@ -454,16 +435,19 @@ const Skills = () => {
     {
       name: "Frontend",
       icon: Layout,
+      borderColor: "border-t-blue-500",
       skills: ["React.js", "Next.js", "JavaScript", "TypeScript", "HTML5", "CSS3", "Tailwind CSS", "Bootstrap", "Vite"]
     },
     {
       name: "Backend",
       icon: Server,
+      borderColor: "border-t-purple-500",
       skills: ["Node.js", "Express.js", "Python", "PHP", "Java", "REST APIs", "JWT & OAuth", "Prisma ORM"]
     },
     {
       name: "Data & Tools",
       icon: Cpu,
+      borderColor: "border-t-emerald-500",
       skills: ["PostgreSQL", "MongoDB", "MySQL", "SQL", "Git", "GitHub", "Postman", "VS Code", "npm", "Vercel", "Render"]
     }
   ];
@@ -471,7 +455,7 @@ const Skills = () => {
   return (
     <section id="skills" className="py-20 px-8 md:px-16 xl:px-24 bg-white/[0.02]">
       <div className="max-w-6xl mx-auto">
-        <SectionHeader title="Technical Stack" subtitle="The weapons of choice" className="text-center" count="03" />
+        <SectionHeader title="Technical Stack" subtitle="Skills" className="text-center" count="03" />
         
         <div className="grid md:grid-cols-3 gap-6 mt-12">
           {categories.map((cat, idx) => (
@@ -481,16 +465,21 @@ const Skills = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: idx * 0.1 }}
-              className="glass p-8 rounded-sm group relative overflow-hidden flex flex-col items-center text-center"
+              className={`glass p-8 rounded-sm group relative overflow-hidden flex flex-col items-center text-center border-t-4 ${cat.borderColor}`}
             >
               <div className="absolute top-0 right-0 w-32 h-32 bg-brand-primary/5 blur-3xl -mr-16 -mt-16 group-hover:bg-brand-primary/10 transition-all" />
-              <div className="w-14 h-14 rounded-sm bg-white/5 border border-white/10 flex items-center justify-center mb-6 group-hover:border-brand-primary/50 transition-colors">
-                <cat.icon className="w-7 h-7 text-brand-primary" />
+              <span className="absolute top-3 right-4 z-10 rounded-full border border-blue-300/60 bg-blue-500/10 px-3 py-1 font-sans text-xs font-semibold text-blue-500" aria-label={`${cat.skills.length} skills`}>
+                {cat.skills.length} +
+              </span>
+              <div className="flex items-center justify-center gap-4 mb-6">
+                <div className="w-14 h-14 rounded-sm bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-brand-primary/50 transition-colors">
+                  <cat.icon className="w-7 h-7 text-brand-primary" />
+                </div>
+                <h3 className="text-xl font-black uppercase tracking-widest">{cat.name}</h3>
               </div>
-              <h3 className="text-lg font-black mb-5 uppercase tracking-widest">{cat.name}</h3>
               <div className="flex flex-wrap gap-2 justify-center">
                 {cat.skills.map((skill) => (
-                  <span key={skill} className="bg-white/5 border border-white/10 px-3 py-1.5 rounded-sm text-[9px] uppercase font-bold tracking-[0.1em] text-gray-400 hover:text-white hover:bg-brand-primary/10 transition-all cursor-default">
+                  <span key={skill} className="skill-chip bg-white/5 border border-white/10 px-3 py-2 rounded-sm text-xs uppercase font-bold tracking-wide text-gray-200 hover:text-white hover:bg-brand-primary/10 transition-all cursor-default">
                     {skill}
                   </span>
                 ))}
@@ -528,7 +517,7 @@ const Projects = () => {
   return (
     <section id="projects" className="py-20 px-8 md:px-16 xl:px-24">
       <div className="max-w-6xl mx-auto">
-        <SectionHeader title="Portfolio" subtitle="Latest Creations" count="04" />
+        <SectionHeader title="Portfolio" subtitle="Projects" count="04" />
         
         <div className="grid md:grid-cols-3 gap-6 mt-10">
           {visibleProjects.map((project, idx) => (
@@ -565,7 +554,7 @@ const Contact = () => {
 
         <div className="grid lg:grid-cols-2 gap-8 relative z-10">
           <div>
-            <SectionHeader title="Inquiry" subtitle="Let's build the future together" count="05" />
+            <SectionHeader title="Inquiry" subtitle="Contact" count="05" />
             <p className="text-gray-400 text-lg mb-10 leading-relaxed">
               Have a project in mind or just want to chat? Reach out and I'll get back to you within 24 hours.
             </p>
@@ -737,13 +726,13 @@ export default function App() {
   const [profileImg, setProfileImg] = useState("https://images.stockcake.com/public/0/5/9/059abcd3-426e-4d69-9cdf-c0d353c63189_large/coder-at-work-stockcake.jpg");
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isAdmin, setIsAdmin] = useState(false);
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const [theme, setTheme] = useState<'dark' | 'light'>('light');
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     setIsAdmin(params.get('admin') === 'true');
     const savedTheme = localStorage.getItem('portfolio-theme');
-    setTheme(savedTheme === 'light' ? 'light' : 'dark');
+    setTheme(savedTheme === 'dark' ? 'dark' : 'light');
   }, []);
 
   useEffect(() => {
@@ -789,7 +778,8 @@ export default function App() {
         />
         
         {/* Decorative Divider */}
-        <div className="w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent flex items-center justify-center">
+        <div className="relative w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent flex items-center justify-center">
+          <span className="absolute left-1/2 -translate-x-1/2 -top-8 text-xs uppercase tracking-widest text-gray-500">Scroll Down</span>
           <div className="w-2 h-2 bg-brand-primary rotate-45 mb-[1px]" />
         </div>
 
